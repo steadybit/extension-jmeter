@@ -21,6 +21,7 @@ import (
 	"github.com/steadybit/extension-kit/extutil"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 	"time"
 )
@@ -147,8 +148,29 @@ func (l *JmeterLoadTestRunAction) Prepare(_ context.Context, state *JmeterLoadTe
 	return nil, nil
 }
 
+// propertyFlags are the JMeter flags taking a "name=value" property as their next argument.
+var propertyFlags = []string{"--jmeterproperty", "-J", "--globalproperty", "-G", "--systemproperty", "-D"}
+
+// maskedCommand joins the command for logging, with the values of properties (--jmeterproperty k=v, -Jk=v, -Gk=v, -Dk=v
+// and their long forms) replaced by ***, as they may carry secrets. Only for logging, the executed command is unchanged.
+func maskedCommand(command []string) string {
+	masked := slices.Clone(command)
+	for i, arg := range masked {
+		key, _, found := strings.Cut(arg, "=")
+		if !found {
+			continue
+		}
+		if i > 0 && slices.Contains(propertyFlags, masked[i-1]) {
+			masked[i] = key + "=***"
+		} else if len(key) > 2 && (strings.HasPrefix(key, "-J") || strings.HasPrefix(key, "-G") || strings.HasPrefix(key, "-D")) {
+			masked[i] = key + "=***"
+		}
+	}
+	return strings.Join(masked, " ")
+}
+
 func (l *JmeterLoadTestRunAction) Start(_ context.Context, state *JmeterLoadTestRunState) (*action_kit_api.StartResult, error) {
-	log.Info().Msgf("Starting JMeter load test with command: %s", strings.Join(state.Command, " "))
+	log.Info().Msgf("Starting JMeter load test with command: %s", maskedCommand(state.Command))
 	cmd := exec.Command(state.Command[0], state.Command[1:]...)
 	cmdState := extcmd.NewCmdState(cmd)
 	state.CmdStateID = cmdState.Id
