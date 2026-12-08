@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: property values are masked in the logged JMeter command
+
 ## v1.0.55
 
 - chore(deps): bump github.com/KimMachineGun/automemlimit
