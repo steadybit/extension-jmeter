@@ -39,8 +39,8 @@ func (e *jmeterLocationDiscovery) Describe() discovery_kit_api.DiscoveryDescript
 func (e *jmeterLocationDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       targetType,
-		Label:    discovery_kit_api.PluralLabel{One: "JMeter Location", Other: "JMeter Locations"},
-		Category: new("execution locations"),
+		Label:    discovery_kit_api.PluralLabel{One: "JMeter location", Other: "JMeter locations"},
+		Category: new("Execution locations"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(targetIcon),
 

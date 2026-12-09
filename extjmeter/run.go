@@ -61,14 +61,14 @@ func (l *JmeterLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 		Kind:        action_kit_api.LoadTest,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Hint: &action_kit_api.ActionHint{
-			Content: "Please note that load tests are executed by the jmeter extension participating in the experiment, consuming resources of the system that it is installed in.",
+			Content: "Please note that load tests are executed by the JMeter extension participating in the experiment, consuming resources of the system that it is installed in.",
 			Type:    action_kit_api.HintWarning,
 		},
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:        "file",
-				Label:       "JMeter JMX File",
-				Description: new("Upload your JMeter Script"),
+				Label:       "JMeter JMX file",
+				Description: new("Upload your JMeter script."),
 				Type:        action_kit_api.ActionParameterTypeFile,
 				Required:    new(true),
 				AcceptedFileTypes: new([]string{
@@ -78,8 +78,8 @@ func (l *JmeterLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "parameter",
-				Label:       "JMeter Parameter",
-				Description: new("Parameters will be accessible from your JMeter Script by ${__P(FOOBAR)}"),
+				Label:       "JMeter parameter",
+				Description: new("Parameters will be accessible from your JMeter script by ${__P(FOOBAR)}."),
 				Type:        action_kit_api.ActionParameterTypeKeyValue,
 				Required:    new(false),
 				Order:       new(2),
@@ -94,7 +94,7 @@ func (l *JmeterLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 	if config.Config.EnableLocationSelection {
 		description.Parameters = append(description.Parameters, action_kit_api.ActionParameter{
 			Name:  "-",
-			Label: "Filter JMeter Locations",
+			Label: "Filter JMeter locations",
 			Type:  action_kit_api.ActionParameterTypeTargetSelection,
 			Order: new(3),
 		})
@@ -119,7 +119,7 @@ type JMeterLoadTestRunConfig struct {
 func (l *JmeterLoadTestRunAction) Prepare(_ context.Context, state *JmeterLoadTestRunState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var config JMeterLoadTestRunConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 	logsamples := fmt.Sprintf("/tmp/steadybit/%v/result.jtl", request.ExecutionId) //Folder is managed by action_kit_sdk's file download handling
 	logfile := fmt.Sprintf("/tmp/steadybit/%v/log.txt", request.ExecutionId)
@@ -176,7 +176,7 @@ func (l *JmeterLoadTestRunAction) Start(_ context.Context, state *JmeterLoadTest
 	state.CmdStateID = cmdState.Id
 	err := cmd.Start()
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to start command.", err)
+		return nil, extension_kit.ToError("Failed to start command", err)
 	}
 
 	state.Pid = cmd.Process.Pid
@@ -242,7 +242,7 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 
 	// gracefully stop JMeter
 	if err := exec.Command("stoptest.sh").Run(); err != nil {
-		return nil, extension_kit.ToError("Failed to stop jmeter gracefully.", err)
+		return nil, extension_kit.ToError("Failed to stop JMeter gracefully", err)
 	}
 
 	// kill JMeter if it is still running
@@ -311,7 +311,7 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 				if len(failure) > 0 {
 					resultFailure = &action_kit_api.ActionKitError{
 						Status: extutil.Ptr(action_kit_api.Failed),
-						Title:  fmt.Sprintf("%d assertion failures found.", len(failure)),
+						Title:  fmt.Sprintf("%d assertion failures found", len(failure)),
 					}
 				}
 			} else {

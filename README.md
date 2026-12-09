@@ -61,7 +61,7 @@ helm upgrade steadybit-extension-jmeter \
     steadybit-extension-jmeter/steadybit-extension-jmeter
 ```
 
-### Linux Package
+### Linux package
 
 This extension is currently not available as a Linux package.
 
@@ -71,21 +71,21 @@ Make sure that the extension is registered with the agent. In most cases this is
 the [documentation](https://docs.steadybit.com/install-and-configure/install-agent/extension-registration) for more
 information about extension registration and how to verify.
 
-## Location Selection
+## Location selection
 When multiple JMeter extensions are deployed in different subsystems (e.g., multiple Kubernetes clusters), it can be tricky to ensure that the load test is performed from the right location when testing cluster-internal URLs or having different load testing hardware sizings.
 To solve this, you can activate the location selection feature.
 Once you do that, the JMeter extension discovers itself as a JMeter location.
 When configuring the experiment, you can optionally define which extension's deployment should execute the loadtest.
 Also, the execution locations are part of Steadybit's environment concept, so you can assign permissions for execution locations.
 
-### Migration Guideline
+### Migration guideline
 Before activating the location selection feature, be sure to follow these steps:
 1. The installed agent version needs to be >= 2.0.47, and - only for on-prem customers - the platform version needs to be >=2.2.2
 2. Activate the location selection via environment or helm variable when deploying the latest extension version (see [configuration options](#configuration).
 3. Configure every environment/service that should be able to run JMeter load tests by including the execution location in the environment/service scope.
    Simply add via query language `OR target.type ="com.steadybit.extension_jmeter.location"` or better, specify a Kubernetes cluster like `OR (target.type ="com.steadybit.extension_jmeter.location" AND k8s.cluster-name="<your-cluster-name>")` to filter the available execution locations.
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 - are printed during the startup of the extension
