@@ -119,7 +119,7 @@ type JMeterLoadTestRunConfig struct {
 func (l *JmeterLoadTestRunAction) Prepare(_ context.Context, state *JmeterLoadTestRunState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	var config JMeterLoadTestRunConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 	logsamples := fmt.Sprintf("/tmp/steadybit/%v/result.jtl", request.ExecutionId) //Folder is managed by action_kit_sdk's file download handling
 	logfile := fmt.Sprintf("/tmp/steadybit/%v/log.txt", request.ExecutionId)
@@ -176,7 +176,7 @@ func (l *JmeterLoadTestRunAction) Start(_ context.Context, state *JmeterLoadTest
 	state.CmdStateID = cmdState.Id
 	err := cmd.Start()
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to start command.", err)
+		return nil, extension_kit.ToError("Failed to start command", err)
 	}
 
 	state.Pid = cmd.Process.Pid
@@ -242,7 +242,7 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 
 	// gracefully stop JMeter
 	if err := exec.Command("stoptest.sh").Run(); err != nil {
-		return nil, extension_kit.ToError("Failed to stop jmeter gracefully.", err)
+		return nil, extension_kit.ToError("Failed to stop JMeter gracefully", err)
 	}
 
 	// kill JMeter if it is still running
@@ -311,7 +311,7 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 				if len(failure) > 0 {
 					resultFailure = &action_kit_api.ActionKitError{
 						Status: extutil.Ptr(action_kit_api.Failed),
-						Title:  fmt.Sprintf("%d assertion failures found.", len(failure)),
+						Title:  fmt.Sprintf("%d assertion failures found", len(failure)),
 					}
 				}
 			} else {
