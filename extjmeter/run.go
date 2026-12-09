@@ -61,14 +61,14 @@ func (l *JmeterLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 		Kind:        action_kit_api.LoadTest,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Hint: &action_kit_api.ActionHint{
-			Content: "Please note that load tests are executed by the jmeter extension participating in the experiment, consuming resources of the system that it is installed in.",
+			Content: "Please note that load tests are executed by the JMeter extension participating in the experiment, consuming resources of the system that it is installed in.",
 			Type:    action_kit_api.HintWarning,
 		},
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:        "file",
-				Label:       "JMeter JMX File",
-				Description: new("Upload your JMeter Script"),
+				Label:       "JMeter JMX file",
+				Description: new("Upload your JMeter script."),
 				Type:        action_kit_api.ActionParameterTypeFile,
 				Required:    new(true),
 				AcceptedFileTypes: new([]string{
@@ -78,8 +78,8 @@ func (l *JmeterLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "parameter",
-				Label:       "JMeter Parameter",
-				Description: new("Parameters will be accessible from your JMeter Script by ${__P(FOOBAR)}"),
+				Label:       "JMeter parameter",
+				Description: new("Parameters will be accessible from your JMeter script by ${__P(FOOBAR)}."),
 				Type:        action_kit_api.ActionParameterTypeKeyValue,
 				Required:    new(false),
 				Order:       new(2),
@@ -94,7 +94,7 @@ func (l *JmeterLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 	if config.Config.EnableLocationSelection {
 		description.Parameters = append(description.Parameters, action_kit_api.ActionParameter{
 			Name:  "-",
-			Label: "Filter JMeter Locations",
+			Label: "Filter JMeter locations",
 			Type:  action_kit_api.ActionParameterTypeTargetSelection,
 			Order: new(3),
 		})
