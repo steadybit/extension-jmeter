@@ -61,7 +61,7 @@ func (l *JmeterLoadTestRunAction) Describe() action_kit_api.ActionDescription {
 		Kind:        action_kit_api.LoadTest,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Hint: &action_kit_api.ActionHint{
-			Content: "Please note that load tests are executed by the JMeter extension participating in the experiment, consuming resources of the system that it is installed in.",
+			Content: "Load tests run in the JMeter extension that takes part in the experiment and use the resources of the system it is installed on.",
 			Type:    action_kit_api.HintWarning,
 		},
 		Parameters: []action_kit_api.ActionParameter{
@@ -213,7 +213,7 @@ func (l *JmeterLoadTestRunAction) Status(_ context.Context, state *JmeterLoadTes
 		log.Info().Msgf("JMeter run completed successfully")
 		result.Completed = true
 	} else {
-		title := fmt.Sprintf("JMeter run failed, exit-code %d", exitCode)
+		title := fmt.Sprintf("JMeter run failed with exit code %d", exitCode)
 		result.Completed = true
 		result.Error = &action_kit_api.ActionKitError{
 			Status: extutil.Ptr(action_kit_api.Errored),
