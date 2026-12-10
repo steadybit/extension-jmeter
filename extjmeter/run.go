@@ -213,7 +213,7 @@ func (l *JmeterLoadTestRunAction) Status(_ context.Context, state *JmeterLoadTes
 		log.Info().Msgf("JMeter run completed successfully")
 		result.Completed = true
 	} else {
-		title := fmt.Sprintf("JMeter run failed, exit-code %d", exitCode)
+		title := fmt.Sprintf("JMeter run failed with exit code %d", exitCode)
 		result.Completed = true
 		result.Error = &action_kit_api.ActionKitError{
 			Status: extutil.Ptr(action_kit_api.Errored),
