@@ -84,3 +84,58 @@ vulnerabilities:
       - opt/apache-jmeter-5.6.3/lib/jsoup-1.17.1.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-04-01
+  - id: CVE-2023-50387
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/dnsjava-2.1.9.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2023-50868
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/dnsjava-2.1.9.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2026-42587
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2026-142444
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2026-62243
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2026-71290
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/httpclient5-5.3.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2025-8671
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/httpcore5-h2-5.2.4.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2026-34478
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/log4j-core-2.22.1.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2026-34479
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/log4j-core-2.22.1.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2026-34480
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/log4j-core-2.22.1.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
+  - id: CVE-2025-66453
+    paths:
+      - opt/apache-jmeter-5.6.3/lib/rhino-1.7.14.jar
+    statement: Wait for a new JMeter-Release
+    expired_at: 2027-02-01
