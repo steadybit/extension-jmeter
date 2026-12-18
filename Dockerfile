@@ -83,6 +83,25 @@ RUN cd ${JMETER_HOME}/lib \
     "d4cbf8947087f305869826801913abdc50735a1fab2074a1993e7bc67ca974a3  jackson-databind-2.22.4.jar" \
   | sha256sum -c -
 
+# Fix Groovy scripts on Java 26: jmeter's bundled groovy 3.0.20 fails with "Unsupported class file major version 70".
+# Replace with groovy 5.1 (as on jmeter master) - remove after jmeter version with updated groovy is released
+RUN cd ${JMETER_HOME}/lib \
+ && rm -f groovy-*.jar \
+ && for m in groovy groovy-datetime groovy-dateutil groovy-jmx groovy-json groovy-jsr223 groovy-sql groovy-templates groovy-xml; do \
+      wget --secure-protocol=TLSv1_2 --max-redirect=0 -q https://repo1.maven.org/maven2/org/apache/groovy/$m/5.1.4/$m-5.1.4.jar; \
+    done \
+ && printf '%s\n' \
+    "eb2f47f81d0ee2aba99902034b53ab609d8d1e9b6b37c1f605618a4b54b89c81  groovy-5.1.4.jar" \
+    "beb1b97a22ea2000a30de9c3853df9e0518ed4e739b8668c0cafe15d8481f1c3  groovy-datetime-5.1.4.jar" \
+    "049fbb3fd0188b41d4adec3da43aa16eadcb36dbbe1db47723b287d9b13c3016  groovy-dateutil-5.1.4.jar" \
+    "a0050d3346170a6a9f7e468289e2f8b103b30b81bc34787564a18d218e80be6a  groovy-jmx-5.1.4.jar" \
+    "5ebac47c53b31913a4bb1d40705b227f2d3ec66bdfb377de4e2cdb10e928eb2a  groovy-json-5.1.4.jar" \
+    "e3bbe90e1aca603f7180ed35d08c9e9f86d3416c9f0ffdc0b7fa000f4210d839  groovy-jsr223-5.1.4.jar" \
+    "d842bf9f4614421b9f94ad0d1c213ef6ef6191fbb856b2e387c36c40970fddc8  groovy-sql-5.1.4.jar" \
+    "450f13524287a02f58bd4b92df69781d5c5ba315981964ba9f42fb5a7f6e5aa1  groovy-templates-5.1.4.jar" \
+    "2f8b0ef78c8180dd5ecee6d7ed836f1e5f8324b2e3f8d31a22d6e920f04fa00c  groovy-xml-5.1.4.jar" \
+  | sha256sum -c -
+
 # Setup user
 ARG USERNAME=steadybit
 ARG USER_UID=10000
