@@ -70,17 +70,17 @@ RUN cd /tmp \
  && rm -f ${JMETER_HOME}/lib/commons-lang3-*.jar \
  && wget --secure-protocol=TLSv1_2 --max-redirect=0 -q https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar -O ${JMETER_HOME}/lib/commons-lang3-3.18.0.jar
 
-# Fix jackson 2.16.1 CVEs (e.g. CVE-2026-110879): replace with jackson 2.22 (as on jmeter master) - remove after jmeter version with updated jackson is released
+# Fix jackson 2.16.1 CVEs (e.g. CVE-2026-110879, CVE-2026-142546): replace with jackson 2.23 (jmeter master is on 2.22, which has no fix for CVE-2026-142546) - remove after jmeter version with updated jackson is released
 RUN cd ${JMETER_HOME}/lib \
  && rm -f jackson-annotations-*.jar jackson-core-*.jar jackson-databind-*.jar \
  && wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
-    https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar \
-    https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.4/jackson-core-2.22.4.jar \
-    https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.jar \
+    https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.jar \
+    https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.23.1/jackson-core-2.23.1.jar \
+    https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.23.1/jackson-databind-2.23.1.jar \
  && printf '%s\n' \
-    "21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0  jackson-annotations-2.22.jar" \
-    "2d30c375cddea9657a1e1ef97547a2694b663b355facb4de53a097782b312d1a  jackson-core-2.22.4.jar" \
-    "d4cbf8947087f305869826801913abdc50735a1fab2074a1993e7bc67ca974a3  jackson-databind-2.22.4.jar" \
+    "e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c  jackson-annotations-2.23.jar" \
+    "1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2  jackson-core-2.23.1.jar" \
+    "cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14  jackson-databind-2.23.1.jar" \
   | sha256sum -c -
 
 # Setup user
