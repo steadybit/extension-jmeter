@@ -70,7 +70,7 @@ RUN cd /tmp \
  && rm -f ${JMETER_HOME}/lib/commons-lang3-*.jar \
  && wget --secure-protocol=TLSv1_2 --max-redirect=0 -q https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar -O ${JMETER_HOME}/lib/commons-lang3-3.18.0.jar
 
-# Fix jackson 2.16.1 CVEs (e.g. CVE-2026-110879): replace with jackson 2.23 (as on jmeter master) - remove after jmeter version with updated jackson is released
+# Fix jackson 2.16.1 CVEs (e.g. CVE-2026-110879, CVE-2026-142546): replace with jackson 2.23 (jmeter master is on 2.22, which has no fix for CVE-2026-142546) - remove after jmeter version with updated jackson is released
 RUN cd ${JMETER_HOME}/lib \
  && rm -f jackson-annotations-*.jar jackson-core-*.jar jackson-databind-*.jar \
  && wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
