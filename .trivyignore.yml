@@ -15,11 +15,6 @@ vulnerabilities:
       - opt/apache-jmeter-5.6.3/lib/dnsjava-2.1.9.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-02-01
-  - id: CVE-2025-24970
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
   - id: CVE-2024-57699
     paths:
       - opt/apache-jmeter-5.6.3/lib/json-smart-2.5.0.jar
@@ -36,31 +31,6 @@ vulnerabilities:
       - opt/apache-jmeter-5.6.3/lib/batik-transcoder-1.16.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-02-01
-  - id: CVE-2026-42583
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-44249
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-45416
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-50010
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-59901
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
   - id: CVE-2026-54399
     paths:
       - opt/apache-jmeter-5.6.3/lib/httpcore5-5.2.4.jar
@@ -70,9 +40,6 @@ vulnerabilities:
     paths:
       - opt/apache-jmeter-5.6.3/lib/httpcore5-h2-5.2.4.jar
     statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-75595
-    statement: waiting for update
     expired_at: 2027-02-01
   - id: CVE-2026-84939
     paths:
@@ -92,36 +59,6 @@ vulnerabilities:
   - id: CVE-2023-50868
     paths:
       - opt/apache-jmeter-5.6.3/lib/dnsjava-2.1.9.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-42587
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-142444
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-62243
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-147407
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-147416
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-147424
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/neo4j-java-driver-4.4.13.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-02-01
   - id: CVE-2026-71290
