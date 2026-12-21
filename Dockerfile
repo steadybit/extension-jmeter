@@ -83,6 +83,16 @@ RUN cd ${JMETER_HOME}/lib \
     "cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14  jackson-databind-2.23.1.jar" \
   | sha256sum -c -
 
+# Fix netty CVEs (e.g. CVE-2026-147407, CVE-2026-75595): the neo4j driver of the bolt sampler shades netty 4.1.104 in 4.4.13.
+# Replace with the last 4.4 driver (netty 4.1.142), API-compatible with jmeter 5.6.3's bolt sampler (jmeter master is on driver 6)
+# - remove after jmeter version with updated neo4j driver is released
+RUN cd ${JMETER_HOME}/lib \
+ && rm -f neo4j-java-driver-*.jar \
+ && wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
+    https://repo1.maven.org/maven2/org/neo4j/driver/neo4j-java-driver/4.4.28/neo4j-java-driver-4.4.28.jar \
+ && echo "b80dac01a32b1fa2509ded9d56e6b6dc9235569ac229c8d6bca3e7f407fcdf4b  neo4j-java-driver-4.4.28.jar" \
+  | sha256sum -c -
+
 # Setup user
 ARG USERNAME=steadybit
 ARG USER_UID=10000

@@ -4,6 +4,10 @@
 
 - fix: the run log no longer shows the values of the properties set in the "JMeter parameter" parameter when the test plan prints them, e.g. in a URL or a header
 
+## v1.0.59
+
+- Maintenance release
+
 ## v1.0.58
 
 ### Dependency updates
