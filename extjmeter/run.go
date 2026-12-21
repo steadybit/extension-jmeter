@@ -18,11 +18,10 @@ import (
 	"github.com/steadybit/extension-kit/extcmd"
 	"github.com/steadybit/extension-kit/extconversion"
 	"github.com/steadybit/extension-kit/extfile"
+	"github.com/steadybit/extension-kit/extmask"
 	"github.com/steadybit/extension-kit/extutil"
 	"os"
 	"os/exec"
-	"slices"
-	"strings"
 	"time"
 )
 
@@ -148,31 +147,20 @@ func (l *JmeterLoadTestRunAction) Prepare(_ context.Context, state *JmeterLoadTe
 	return nil, nil
 }
 
-// propertyFlags are the JMeter flags taking a "name=value" property as their next argument.
-var propertyFlags = []string{"--jmeterproperty", "-J", "--globalproperty", "-G", "--systemproperty", "-D"}
-
-// maskedCommand joins the command for logging, with the values of properties (--jmeterproperty k=v, -Jk=v, -Gk=v, -Dk=v
-// and their long forms) replaced by ***, as they may carry secrets. Only for logging, the executed command is unchanged.
-func maskedCommand(command []string) string {
-	masked := slices.Clone(command)
-	for i, arg := range masked {
-		key, _, found := strings.Cut(arg, "=")
-		if !found {
-			continue
-		}
-		if i > 0 && slices.Contains(propertyFlags, masked[i-1]) {
-			masked[i] = key + "=***"
-		} else if len(key) > 2 && (strings.HasPrefix(key, "-J") || strings.HasPrefix(key, "-G") || strings.HasPrefix(key, "-D")) {
-			masked[i] = key + "=***"
-		}
-	}
-	return strings.Join(masked, " ")
+// secretArgs are the properties carrying user values that may be secrets: --jmeterproperty k=v, -J k=v, -Jk=v and the
+// same for -G / --globalproperty and -D / --systemproperty. The output format is set by the extension and stays readable.
+var secretArgs = extmask.Args{
+	Flags:    []string{"--jmeterproperty", "-J", "--globalproperty", "-G", "--systemproperty", "-D"},
+	Prefixes: []string{"-J", "-G", "-D"},
+	Keep:     []string{"jmeter.save.saveservice.output_format"},
 }
 
 func (l *JmeterLoadTestRunAction) Start(_ context.Context, state *JmeterLoadTestRunState) (*action_kit_api.StartResult, error) {
-	log.Info().Msgf("Starting JMeter load test with command: %s", maskedCommand(state.Command))
+	log.Info().Msgf("Starting JMeter load test with command: %s", secretArgs.Join(state.Command))
 	cmd := exec.Command(state.Command[0], state.Command[1:]...)
 	cmdState := extcmd.NewCmdState(cmd)
+	// JMeter prints what test plans log, so the property values must not show in the execution log
+	cmdState.MaskValues(secretArgs.Values(state.Command)...)
 	state.CmdStateID = cmdState.Id
 	err := cmd.Start()
 	if err != nil {
