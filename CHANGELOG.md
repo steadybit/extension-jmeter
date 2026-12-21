@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.59
+
+- Maintenance release
+
 ## v1.0.58
 
 ### Dependency updates
