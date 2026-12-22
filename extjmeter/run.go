@@ -159,8 +159,9 @@ func (l *JmeterLoadTestRunAction) Start(_ context.Context, state *JmeterLoadTest
 	log.Info().Msgf("Starting JMeter load test with command: %s", secretArgs.Join(state.Command))
 	cmd := exec.Command(state.Command[0], state.Command[1:]...)
 	cmdState := extcmd.NewCmdState(cmd)
-	// JMeter prints what test plans log, so the property values must not show in the execution log
-	cmdState.MaskValues(secretArgs.Values(state.Command)...)
+	// JMeter prints what test plans log, so the values of properties named like secrets must not show in the execution
+	// log. Other properties are plain settings ("users=1000"); hiding them would garble the output.
+	cmdState.MaskValues(secretArgs.SecretValues(state.Command)...)
 	state.CmdStateID = cmdState.Id
 	err := cmd.Start()
 	if err != nil {

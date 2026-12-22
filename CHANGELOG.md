@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- fix: the run log no longer shows the values of the properties set in the "JMeter parameter" parameter when the test plan prints them, e.g. in a URL or a header
+- fix: the run log no longer shows the values of the properties in the "JMeter parameter" parameter whose name looks like a secret (it contains key, token, secret, pass, pwd, credential or auth) when the test plan prints them, e.g. in a URL or a header. Other properties are settings and stay readable
 
 ## v1.0.60
 
