@@ -304,16 +304,18 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 		}
 	} else if samples == 0 {
 		// e.g. a script failing to compile kills the JMeter threads before any sample, while JMeter still exits with 0
-		title := "JMeter did not run any samples. Check the JMeter log for errors."
+		title := "JMeter did not run any samples"
+		hint := "Check the JMeter log for errors."
 		if completed {
 			resultFailure = &action_kit_api.ActionKitError{
 				Status: extutil.Ptr(action_kit_api.Errored),
 				Title:  title,
+				Detail: extutil.Ptr(hint),
 			}
 		} else {
 			messages = append(messages, action_kit_api.Message{
 				Level:   extutil.Ptr(action_kit_api.Warn),
-				Message: title,
+				Message: title + ". " + hint,
 			})
 		}
 	}

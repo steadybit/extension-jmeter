@@ -85,10 +85,12 @@ RUN cd ${JMETER_HOME}/lib \
 
 # Fix Groovy scripts on Java 26: jmeter's bundled groovy 3.0.20 fails with "Unsupported class file major version 70".
 # Replace with groovy 5.1 (as on jmeter master) - remove after jmeter version with updated groovy is released
-RUN cd ${JMETER_HOME}/lib \
- && rm -f groovy-*.jar \
- && for m in groovy groovy-datetime groovy-dateutil groovy-jmx groovy-json groovy-jsr223 groovy-sql groovy-templates groovy-xml; do \
-      wget --secure-protocol=TLSv1_2 --max-redirect=0 -q https://repo1.maven.org/maven2/org/apache/groovy/$m/5.1.4/$m-5.1.4.jar; \
+WORKDIR ${JMETER_HOME}/lib
+RUN rm -f groovy-*.jar \
+ && for m in groovy groovy-datetime groovy-dateutil groovy-jmx groovy-json \
+             groovy-jsr223 groovy-sql groovy-templates groovy-xml; do \
+      wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
+        "https://repo1.maven.org/maven2/org/apache/groovy/${m}/5.1.4/${m}-5.1.4.jar"; \
     done \
  && printf '%s\n' \
     "eb2f47f81d0ee2aba99902034b53ab609d8d1e9b6b37c1f605618a4b54b89c81  groovy-5.1.4.jar" \
