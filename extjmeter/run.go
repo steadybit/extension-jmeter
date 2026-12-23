@@ -293,31 +293,9 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 		})
 	}
 
-	var resultFailure *action_kit_api.ActionKitError
-	samples, failures, err := parseResultFile(resultFilename)
-	if err != nil {
-		log.Warn().Err(err).Msg("Failed to parse result file.")
-	} else if failures > 0 {
-		resultFailure = &action_kit_api.ActionKitError{
-			Status: extutil.Ptr(action_kit_api.Failed),
-			Title:  fmt.Sprintf("%d assertion failures found", failures),
-		}
-	} else if samples == 0 {
-		// e.g. a script failing to compile kills the JMeter threads before any sample, while JMeter still exits with 0
-		title := "JMeter did not run any samples"
-		hint := "Check the JMeter log for errors."
-		if completed {
-			resultFailure = &action_kit_api.ActionKitError{
-				Status: extutil.Ptr(action_kit_api.Errored),
-				Title:  title,
-				Detail: extutil.Ptr(hint),
-			}
-		} else {
-			messages = append(messages, action_kit_api.Message{
-				Level:   extutil.Ptr(action_kit_api.Warn),
-				Message: title + ". " + hint,
-			})
-		}
+	resultFailure, warning := checkResults(resultFilename, completed)
+	if warning != nil {
+		messages = append(messages, *warning)
 	}
 
 	log.Debug().Msgf("Returning %d messages", len(messages))
@@ -326,6 +304,40 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 		Messages:  new(messages),
 		Error:     resultFailure,
 	}, nil
+}
+
+// checkResults checks the JMeter result file for assertion failures and for runs without any sample. completed tells
+// whether JMeter finished by itself: without samples, that is an error, while a run stopped early only gets a warning.
+func checkResults(resultFilename string, completed bool) (*action_kit_api.ActionKitError, *action_kit_api.Message) {
+	samples, failures, err := parseResultFile(resultFilename)
+	if err != nil {
+		log.Warn().Err(err).Msg("Failed to parse result file.")
+		return nil, nil
+	}
+	if failures > 0 {
+		return &action_kit_api.ActionKitError{
+			Status: extutil.Ptr(action_kit_api.Failed),
+			Title:  fmt.Sprintf("%d assertion failures found", failures),
+		}, nil
+	}
+	if samples > 0 {
+		return nil, nil
+	}
+
+	// e.g. a script failing to compile kills the JMeter threads before any sample, while JMeter still exits with 0
+	title := "JMeter did not run any samples"
+	hint := "Check the JMeter log for errors."
+	if completed {
+		return &action_kit_api.ActionKitError{
+			Status: extutil.Ptr(action_kit_api.Errored),
+			Title:  title,
+			Detail: extutil.Ptr(hint),
+		}, nil
+	}
+	return nil, &action_kit_api.Message{
+		Level:   extutil.Ptr(action_kit_api.Warn),
+		Message: title + ". " + hint,
+	}
 }
 
 // parseResultFile returns the number of samples and of assertion failures in the JMeter result file (XML format).
