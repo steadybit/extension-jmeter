@@ -105,12 +105,11 @@ func Test_parseResultFile_invalid(t *testing.T) {
 }
 
 func Test_checkResults(t *testing.T) {
-	noSamplesError := &action_kit_api.ActionKitError{
-		Status: extutil.Ptr(action_kit_api.Errored),
-		Title:  "JMeter did not run any samples",
-		Detail: extutil.Ptr("Check the JMeter log for errors."),
-	}
 	noSamplesWarning := &action_kit_api.Message{
+		Level:   extutil.Ptr(action_kit_api.Warn),
+		Message: "JMeter did not run any samples. Check the JMeter log for errors.",
+	}
+	stoppedWarning := &action_kit_api.Message{
 		Level:   extutil.Ptr(action_kit_api.Warn),
 		Message: "The result file has no samples. JMeter may have been stopped before writing them.",
 	}
@@ -132,11 +131,11 @@ func Test_checkResults(t *testing.T) {
 				Title:  "1 assertion failures found",
 			},
 		},
-		{name: "no samples, completed", content: new(noSamplesResult), completed: true, wantError: noSamplesError},
-		{name: "no samples, stopped", content: new(noSamplesResult), wantWarning: noSamplesWarning},
-		{name: "missing file, completed", completed: true, wantError: noSamplesError},
-		{name: "missing file, stopped", wantWarning: noSamplesWarning},
-		{name: "empty file, completed", content: new(""), completed: true, wantError: noSamplesError},
+		{name: "no samples, completed", content: new(noSamplesResult), completed: true, wantWarning: noSamplesWarning},
+		{name: "no samples, stopped", content: new(noSamplesResult), wantWarning: stoppedWarning},
+		{name: "missing file, completed", completed: true, wantWarning: noSamplesWarning},
+		{name: "missing file, stopped", wantWarning: stoppedWarning},
+		{name: "empty file, completed", content: new(""), completed: true, wantWarning: noSamplesWarning},
 		{name: "invalid file", content: new(invalidResult), completed: true},
 	}
 	for _, tt := range tests {

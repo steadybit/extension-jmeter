@@ -306,8 +306,8 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 	}, nil
 }
 
-// checkResults checks the JMeter result file for assertion failures and for runs without any sample. completed tells
-// whether JMeter finished by itself: without samples, that is an error, while a run stopped early only gets a warning.
+// checkResults checks the JMeter result file for assertion failures and for runs without any sample. Assertion failures
+// fail the run, no samples only give a warning. completed tells whether JMeter finished by itself, to word the warning.
 func checkResults(resultFilename string, completed bool) (*action_kit_api.ActionKitError, *action_kit_api.Message) {
 	samples, failures, err := parseResultFile(resultFilename)
 	if err != nil {
@@ -326,11 +326,10 @@ func checkResults(resultFilename string, completed bool) (*action_kit_api.Action
 
 	if completed {
 		// e.g. a script failing to compile kills the JMeter threads before any sample, while JMeter still exits with 0
-		return &action_kit_api.ActionKitError{
-			Status: extutil.Ptr(action_kit_api.Errored),
-			Title:  "JMeter did not run any samples",
-			Detail: extutil.Ptr("Check the JMeter log for errors."),
-		}, nil
+		return nil, &action_kit_api.Message{
+			Level:   extutil.Ptr(action_kit_api.Warn),
+			Message: "JMeter did not run any samples. Check the JMeter log for errors.",
+		}
 	}
 	return nil, &action_kit_api.Message{
 		Level:   extutil.Ptr(action_kit_api.Warn),
