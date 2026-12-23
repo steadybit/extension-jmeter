@@ -240,6 +240,9 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 	}
 	extcmd.RemoveCmdState(state.CmdStateID)
 
+	// JMeter finished by itself, before being stopped
+	completed := cmdState.ExitCode() == 0
+
 	// gracefully stop JMeter
 	if err := exec.Command("stoptest.sh").Run(); err != nil {
 		return nil, extension_kit.ToError("Failed to stop JMeter gracefully", err)
@@ -279,9 +282,7 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 	//wait until result file is written
 	time.Sleep(1 * time.Second)
 	resultFilename := fmt.Sprintf("/tmp/steadybit/%v/result.jtl", state.ExecutionId)
-	resultFileStats, err := os.Stat(resultFilename)
-	var resultFailure *action_kit_api.ActionKitError
-	if err == nil { // file exists
+	if _, err := os.Stat(resultFilename); err == nil { // file exists
 		content, err := extfile.File2Base64(resultFilename)
 		if err != nil {
 			return nil, err
@@ -290,35 +291,30 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 			Label: "$(experimentKey)_$(executionId)_result.jtl",
 			Data:  content,
 		})
+	}
 
-		//try to find assertion failures
-		resultFile, err := os.Open(resultFilename)
-		if err != nil {
-			return nil, err
+	var resultFailure *action_kit_api.ActionKitError
+	samples, failures, err := parseResultFile(resultFilename)
+	if err != nil {
+		log.Warn().Err(err).Msg("Failed to parse result file.")
+	} else if failures > 0 {
+		resultFailure = &action_kit_api.ActionKitError{
+			Status: extutil.Ptr(action_kit_api.Failed),
+			Title:  fmt.Sprintf("%d assertion failures found", failures),
 		}
-		defer func(f *os.File) {
-			err := f.Close()
-			if err != nil {
-				log.Error().Msgf("Failed to close file: %s", err)
-			}
-		}(resultFile)
-
-		// Get file info to check the size
-		if resultFileStats.Size() > 0 {
-			resultXml, err := xmlquery.Parse(resultFile)
-			if err == nil {
-				failure := xmlquery.Find(resultXml, "//failureMessage[not(*) and normalize-space(.)]")
-				if len(failure) > 0 {
-					resultFailure = &action_kit_api.ActionKitError{
-						Status: extutil.Ptr(action_kit_api.Failed),
-						Title:  fmt.Sprintf("%d assertion failures found", len(failure)),
-					}
-				}
-			} else {
-				log.Warn().Err(err).Msg("Failed to parse result file.")
+	} else if samples == 0 {
+		// e.g. a script failing to compile kills the JMeter threads before any sample, while JMeter still exits with 0
+		title := "JMeter did not run any samples. Check the JMeter log for errors."
+		if completed {
+			resultFailure = &action_kit_api.ActionKitError{
+				Status: extutil.Ptr(action_kit_api.Errored),
+				Title:  title,
 			}
 		} else {
-			log.Debug().Msg("Result file is empty.")
+			messages = append(messages, action_kit_api.Message{
+				Level:   extutil.Ptr(action_kit_api.Warn),
+				Message: title,
+			})
 		}
 	}
 
@@ -328,4 +324,38 @@ func (l *JmeterLoadTestRunAction) Stop(_ context.Context, state *JmeterLoadTestR
 		Messages:  new(messages),
 		Error:     resultFailure,
 	}, nil
+}
+
+// parseResultFile returns the number of samples and of assertion failures in the JMeter result file (XML format).
+// A missing or empty file has no samples.
+func parseResultFile(filename string) (samples int, failures int, err error) {
+	resultFile, err := os.Open(filename)
+	if os.IsNotExist(err) {
+		return 0, 0, nil
+	} else if err != nil {
+		return 0, 0, err
+	}
+	defer func(f *os.File) {
+		err := f.Close()
+		if err != nil {
+			log.Error().Msgf("Failed to close file: %s", err)
+		}
+	}(resultFile)
+
+	stats, err := resultFile.Stat()
+	if err != nil {
+		return 0, 0, err
+	}
+	if stats.Size() == 0 {
+		log.Debug().Msg("Result file is empty.")
+		return 0, 0, nil
+	}
+
+	resultXml, err := xmlquery.Parse(resultFile)
+	if err != nil {
+		return 0, 0, err
+	}
+	samples = len(xmlquery.Find(resultXml, "/testResults/*"))
+	failures = len(xmlquery.Find(resultXml, "//failureMessage[not(*) and normalize-space(.)]"))
+	return samples, failures, nil
 }
