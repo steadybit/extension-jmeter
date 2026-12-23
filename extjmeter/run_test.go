@@ -112,7 +112,7 @@ func Test_checkResults(t *testing.T) {
 	}
 	noSamplesWarning := &action_kit_api.Message{
 		Level:   extutil.Ptr(action_kit_api.Warn),
-		Message: "JMeter did not run any samples. Check the JMeter log for errors.",
+		Message: "The result file has no samples. JMeter may have been stopped before writing them.",
 	}
 
 	tests := []struct {

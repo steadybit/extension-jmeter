@@ -324,19 +324,17 @@ func checkResults(resultFilename string, completed bool) (*action_kit_api.Action
 		return nil, nil
 	}
 
-	// e.g. a script failing to compile kills the JMeter threads before any sample, while JMeter still exits with 0
-	title := "JMeter did not run any samples"
-	hint := "Check the JMeter log for errors."
 	if completed {
+		// e.g. a script failing to compile kills the JMeter threads before any sample, while JMeter still exits with 0
 		return &action_kit_api.ActionKitError{
 			Status: extutil.Ptr(action_kit_api.Errored),
-			Title:  title,
-			Detail: extutil.Ptr(hint),
+			Title:  "JMeter did not run any samples",
+			Detail: extutil.Ptr("Check the JMeter log for errors."),
 		}, nil
 	}
 	return nil, &action_kit_api.Message{
 		Level:   extutil.Ptr(action_kit_api.Warn),
-		Message: title + ". " + hint,
+		Message: "The result file has no samples. JMeter may have been stopped before writing them.",
 	}
 }
 
