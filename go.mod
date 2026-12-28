@@ -4,13 +4,13 @@ go 1.26.0
 
 require (
 	github.com/KimMachineGun/automemlimit v1.0.2
-	github.com/antchfx/xmlquery v1.5.2
+	github.com/antchfx/xmlquery v1.6.0
 	github.com/google/uuid v1.6.0
 	github.com/kelseyhightower/envconfig v1.4.0
 	github.com/rs/zerolog v1.35.1
 	github.com/steadybit/action-kit/go/action_kit_api/v2 v2.11.2
 	github.com/steadybit/action-kit/go/action_kit_sdk v1.4.4
-	github.com/steadybit/action-kit/go/action_kit_test v1.4.18
+	github.com/steadybit/action-kit/go/action_kit_test v1.4.19
 	github.com/steadybit/discovery-kit/go/discovery_kit_api v1.9.0
 	github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.6.1
 	github.com/steadybit/extension-kit v1.13.6
@@ -18,7 +18,7 @@ require (
 )
 
 require (
-	github.com/antchfx/xpath v1.3.9 // indirect
+	github.com/antchfx/xpath v1.4.0 // indirect
 	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
 	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect
 	github.com/cenkalti/backoff/v7 v7.0.3 // indirect

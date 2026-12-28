@@ -53,6 +53,8 @@ ENV JMETER_BIN=${JMETER_HOME}/bin
 ENV PATH=${JMETER_BIN}:$PATH
 
 ## Installing dependencies
+# The CI passes the build date as APT_REFRESH, so rebuilding the same commit on a later day refreshes the OS packages.
+ARG APT_REFRESH
 RUN apk add --update --no-cache coreutils bash procps wget && apk upgrade --no-cache
 
 # Installing jmeter
