@@ -4,6 +4,7 @@
 
 - fix: the run log no longer shows the values of the properties in the "JMeter parameter" parameter whose name looks like a secret (it contains key, token, secret, pass, pwd, credential, auth, cookie, session, bearer, jwt or dsn), nor the passwords in URL values, when the test plan prints them, e.g. in a URL or a header. Other properties are settings and stay readable
 - chore(deps): replace jmeter's bundled xstream (1.4.21), json-smart and accessors-smart (2.5.2), freemarker (2.3.35), jsoup (1.23.2), rhino (1.7.14.1), batik (1.17) and dnsjava (3.6.5) with the releases that fix CVE-2024-47072, CVE-2024-57699, CVE-2026-84939, CVE-2026-75140, CVE-2025-66453, CVE-2022-44729, CVE-2024-25638, CVE-2023-50387 and CVE-2023-50868. The replaced libraries are now listed in `jmeter-lib-overrides.txt`
+- feat(chart): optional NetworkPolicy that only admits the Steadybit agent to the extension port (`networkPolicy.create` or `global.networkPolicy.create`, off by default)
 
 ## v1.0.60
 
