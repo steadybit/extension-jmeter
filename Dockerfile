@@ -67,33 +67,19 @@ RUN mkdir -p /opt/ && cd /tmp/ \
  && rm --recursive --force  ${JMETER_HOME}/docs \
  && chmod +x ${JMETER_HOME}/bin/*.sh
 
-# Fix CVE-2025-48924: Replace vulnerable commons-lang3 with fixed version - remove after jmeter version with updated commons-lang3 is released
-RUN cd /tmp \
- && rm -f ${JMETER_HOME}/lib/commons-lang3-*.jar \
- && wget --secure-protocol=TLSv1_2 --max-redirect=0 -q https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar -O ${JMETER_HOME}/lib/commons-lang3-3.18.0.jar
-
-# Fix jackson 2.16.1 CVEs (e.g. CVE-2026-110879, CVE-2026-142546): replace with jackson 2.23 (jmeter master is on 2.22, which has no fix for CVE-2026-142546) - remove after jmeter version with updated jackson is released
+# Replace the libraries listed in jmeter-lib-overrides.txt, whose bundled versions have known CVEs
+COPY jmeter-lib-overrides.txt /tmp/
 RUN cd ${JMETER_HOME}/lib \
- && rm -f jackson-annotations-*.jar jackson-core-*.jar jackson-databind-*.jar \
- && wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
-    https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.jar \
-    https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.23.1/jackson-core-2.23.1.jar \
-    https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.23.1/jackson-databind-2.23.1.jar \
- && printf '%s\n' \
-    "e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c  jackson-annotations-2.23.jar" \
-    "1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2  jackson-core-2.23.1.jar" \
-    "cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14  jackson-databind-2.23.1.jar" \
-  | sha256sum -c -
-
-# Fix netty CVEs (e.g. CVE-2026-147407, CVE-2026-75595): the neo4j driver of the bolt sampler shades netty 4.1.104 in 4.4.13.
-# Replace with the last 4.4 driver (netty 4.1.142), API-compatible with jmeter 5.6.3's bolt sampler (jmeter master is on driver 6)
-# - remove after jmeter version with updated neo4j driver is released
-RUN cd ${JMETER_HOME}/lib \
- && rm -f neo4j-java-driver-*.jar \
- && wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
-    https://repo1.maven.org/maven2/org/neo4j/driver/neo4j-java-driver/4.4.28/neo4j-java-driver-4.4.28.jar \
- && echo "b80dac01a32b1fa2509ded9d56e6b6dc9235569ac229c8d6bca3e7f407fcdf4b  neo4j-java-driver-4.4.28.jar" \
-  | sha256sum -c -
+ && grep -v -e '^#' -e '^$' /tmp/jmeter-lib-overrides.txt | while read -r gav sha256; do \
+      group=${gav%%:*}; rest=${gav#*:}; artifact=${rest%%:*}; version=${rest#*:}; \
+      ls ${artifact}-[0-9]*.jar > /dev/null \
+      && rm -f ${artifact}-[0-9]*.jar \
+      && wget --secure-protocol=TLSv1_2 --max-redirect=0 -q \
+         "https://repo1.maven.org/maven2/$(echo ${group} | tr . /)/${artifact}/${version}/${artifact}-${version}.jar" \
+      && echo "${sha256}  ${artifact}-${version}.jar" | sha256sum -c - \
+      || exit 1; \
+    done \
+ && rm /tmp/jmeter-lib-overrides.txt
 
 # Setup user
 ARG USERNAME=steadybit
