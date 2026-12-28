@@ -5,30 +5,14 @@ vulnerabilities:
       - opt/apache-jmeter-5.6.3/lib/tika-parsers-1.28.5.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-02-01
-  - id: CVE-2024-47072
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/xstream-1.4.20.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
   - id: CVE-2024-25638
     paths:
       - opt/apache-jmeter-5.6.3/lib/dnsjava-2.1.9.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-02-01
-  - id: CVE-2024-57699
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/json-smart-2.5.0.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
   - id: CVE-2025-54988
     paths:
       - opt/apache-jmeter-5.6.3/lib/tika-parsers-1.28.5.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2022-44729
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/batik-bridge-1.16.jar
-      - opt/apache-jmeter-5.6.3/lib/batik-transcoder-1.16.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-02-01
   - id: CVE-2026-54399
@@ -41,16 +25,6 @@ vulnerabilities:
       - opt/apache-jmeter-5.6.3/lib/httpcore5-h2-5.2.4.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-02-01
-  - id: CVE-2026-84939
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/freemarker-2.3.32.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
-  - id: CVE-2026-75140
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/jsoup-1.17.1.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-04-01
   - id: CVE-2023-50387
     paths:
       - opt/apache-jmeter-5.6.3/lib/dnsjava-2.1.9.jar
@@ -86,13 +60,8 @@ vulnerabilities:
       - opt/apache-jmeter-5.6.3/lib/log4j-core-2.22.1.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-02-01
-  - id: CVE-2025-66453
-    paths:
-      - opt/apache-jmeter-5.6.3/lib/rhino-1.7.14.jar
-    statement: Wait for a new JMeter-Release
-    expired_at: 2027-02-01
   - id: CVE-2026-154294
     paths:
-      - opt/apache-jmeter-5.6.3/lib/xstream-1.4.20.jar
+      - opt/apache-jmeter-5.6.3/lib/xstream-1.4.21.jar
     statement: Wait for a new JMeter-Release
     expired_at: 2027-02-01
