@@ -50,3 +50,6 @@ org.apache.xmlgraphics:batik-svggen:1.17 108f725ffe135dca566d925f3ace26a5f80399f
 org.apache.xmlgraphics:batik-transcoder:1.17 1f69e986b46e91f707cf13143f4e2e930b9f60a697858dbabdbab5cb86cd5a0f
 org.apache.xmlgraphics:batik-util:1.17 a1e4f743c8b80ac682edd4b397faa4ac42de591343036324c80ee8f22973c976
 org.apache.xmlgraphics:batik-xml:1.17 fbcc2300066ac4042876c52c327acdf0b515962f1690400ed7a78ed2c0d4c1b4
+
+# CVE-2024-25638, CVE-2023-50387, CVE-2023-50868 (jmeter master is on 3.6.5; the DNS Cache Manager of 5.6.3 works with it)
+dnsjava:dnsjava:3.6.5 d1208e39e4ba17ec643ac5832b8b17dcaf5e3ae28f8c65904a755e23523cd94a
