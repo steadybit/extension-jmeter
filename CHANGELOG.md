@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.60
+
+### Dependency updates
+
+- github.com/antchfx/xmlquery v1.5.2 → v1.6.0
+- github.com/antchfx/xpath v1.3.9 → v1.4.0
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.18 → v1.4.19
+
 ## v1.0.59
 
 - Maintenance release
