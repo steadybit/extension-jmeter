@@ -1,10 +1,21 @@
 # Changelog
 
-## Unreleased
+## v1.0.61
 
 - fix: the run log no longer shows the values of the properties in the "JMeter parameter" parameter whose name looks like a secret (it contains key, token, secret, pass, pwd, credential, auth, cookie, session, bearer, jwt or dsn), nor the passwords in URL values, when the test plan prints them, e.g. in a URL or a header. Other properties are settings and stay readable
 - chore(deps): replace jmeter's bundled xstream (1.4.21), json-smart and accessors-smart (2.5.2), freemarker (2.3.35), jsoup (1.23.2), rhino (1.7.14.1), batik (1.17) and dnsjava (3.6.5) with the releases that fix CVE-2024-47072, CVE-2024-57699, CVE-2026-84939, CVE-2026-75140, CVE-2025-66453, CVE-2022-44729, CVE-2024-25638, CVE-2023-50387 and CVE-2023-50868. The replaced libraries are now listed in `jmeter-lib-overrides.txt`
 - feat(chart): optional NetworkPolicy that only admits the Steadybit agent to the extension port (`networkPolicy.create` or `global.networkPolicy.create`, off by default)
+
+### Dependency updates
+
+- github.com/cenkalti/backoff/v5 v5.0.3 (removed)
+- github.com/klauspost/compress v1.20.5 → v1.21.0
+- github.com/steadybit/extension-kit v1.13.4 → v1.13.7
+- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 → v0.73.0
+- go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 → v1.48.0
+- go.opentelemetry.io/proto/otlp v1.11.1 → v1.12.0
+- golang.org/x/sys v0.50.0 → v0.51.0
+- google.golang.org/genproto/* v0.0.0-20261202194610-22e8acf14972 → v0.0.0-20261208174415-ec42e8b014cb (2 modules)
 
 ## v1.0.60
 
