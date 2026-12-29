@@ -8,6 +8,32 @@ entries:
         - name: Steadybit reliability hub
           url: https://hub.steadybit.com
     apiVersion: v2
+    appVersion: v1.0.61
+    created: "2026-12-29T09:46:00.06698415Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.7.0
+    description: Steadybit jmeter extension Helm chart for Kubernetes.
+    digest: 7f334ae2d7200110fff8dbf6fc2967ea4b50ac0ee6867e528e5b88871349f1d7
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: daniel.reuter@steadybit.com
+      name: reuda
+    name: steadybit-extension-jmeter
+    sources:
+    - https://github.com/steadybit/extension-jmeter
+    urls:
+    - https://github.com/steadybit/extension-jmeter/releases/download/steadybit-extension-jmeter-1.1.66/steadybit-extension-jmeter-1.1.66.tgz
+    version: 1.1.66
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
     appVersion: v1.0.60
     created: "2026-12-28T15:55:38.52215499Z"
     dependencies:
@@ -2355,4 +2381,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-jmeter/releases/download/steadybit-extension-jmeter-1.0.0/steadybit-extension-jmeter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-28T15:55:38.523082293Z"
+generated: "2026-12-29T09:46:00.067159463Z"
